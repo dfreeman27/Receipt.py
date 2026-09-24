@@ -1,3 +1,8 @@
+# STORE RECEIPT
+# Convert string prices and quantities into numeric values
+# so they can be used in calculations.
+
+# Item information
 item1_name = "Notebook"
 item1_price = "4.99"
 item1_qty = "2"
@@ -12,26 +17,49 @@ item3_qty = "1"
 
 tax_rate = "0.075"
 
-print ("="*40)
-print ("STORE RECEIPT")
-print ("="*40)
 
-# item_name, item_price, item_qty
+# Convert prices to floats and quantities to integers.
+price1 = float(item1_price)
+qty1 = int(item1_qty)
 
-print(f"{item1_name}   ${item1_price} x 2  ${float(item1_price) * int(item1_qty):.2f}")
-print(f"{item2_name}   ${item2_price} x 1  ${float(item2_price) * int(item2_qty):.2f}")
-print(f"{item3_name}   ${item3_price} x 1  ${float(item3_price) * int(item3_qty):.2f}")
+price2 = float(item2_price)
+qty2 = int(item2_qty)
 
-print ("-"*40)
+price3 = float(item3_price)
+qty3 = int(item3_qty)
 
-#subtotal, tax, total
+tax_rate = float(tax_rate)
 
-print(f"Subtotal: ${float(item1_price) * int(item1_qty) + float(item2_price) * int(item2_qty) + float(item3_price) * int(item3_qty):.2f}")
 
-print(f"Tax: ({float(tax_rate) * 100}%) ${((float(item1_price) * int(item1_qty) + float(item2_price) * int(item2_qty) + float(item3_price) * int(item3_qty)) * float(tax_rate)):.2f}")
+# Calculate the total cost of each item.
+line1 = price1 * qty1
+line2 = price2 * qty2
+line3 = price3 * qty3
 
-print("="*40)
-print(f"Total: ${((float(item1_price) * int(item1_qty) + float(item2_price) * int(item2_qty) + float(item3_price) * int(item3_qty)) * (1 + float(tax_rate))):.2f}")
-print("="*40)
 
-# The code above calculates the subtotal, tax, and total for three items in a store receipt format. It uses string formatting to display the prices and quantities neatly. The tax rate is applied to the subtotal to calculate the total amount due.
+# Calculate subtotal, tax, and final total.
+subtotal = line1 + line2 + line3
+tax = round(subtotal * tax_rate, 2)
+total = subtotal + tax
+
+
+# Display the formatted receipt.
+print("=" * 45)
+print(f"{'STORE RECEIPT':^45}")
+print("=" * 45)
+
+print(f"{'Item':<16}{'Price':>8} {'Qty':>5} {'Total':>12}")
+print("-" * 45)
+
+print(f"{item1_name:<16}${price1:>7.2f} {qty1:>5} ${line1:>11.2f}")
+print(f"{item2_name:<16}${price2:>7.2f} {qty2:>5} ${line2:>11.2f}")
+print(f"{item3_name:<16}${price3:>7.2f} {qty3:>5} ${line3:>11.2f}")
+
+print("-" * 45)
+
+print(f"{'Subtotal:':<32}${subtotal:>11.2f}")
+print(f"{f'Tax ({tax_rate:.1%}):':<32}${tax:>11.2f}")
+
+print("=" * 45)
+print(f"{'TOTAL:':<32}${total:>11.2f}")
+print("=" * 45)
